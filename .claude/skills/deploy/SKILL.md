@@ -263,8 +263,11 @@ HTTPS responses (including error pages) still do.
 
 - **No enabled vhost sets HSTS itself anymore** — don't re-add one to
   `johndlr.com.conf` or any other; the shared config covers them all.
-  The `Header always set Content-Security-Policy` line is now the only
-  `Header` directive left in johndlr.com's `:443` block.
+  The only `Header` directives in johndlr.com's `:443` block are
+  `Content-Security-Policy` and, since 2026-12-29, `Permissions-Policy`.
+  The latter overrides the shared `security.conf` default to drop
+  `interest-cohort` and `browsing-topics`, which Chrome warns about as
+  unrecognized.
 - `max-age=63072000` is 2 years; `preload` is a hard commitment (getting
   a domain *off* the browser preload list is slow). Don't add a new
   domain to this host that isn't fully HTTPS-ready on every subdomain.
