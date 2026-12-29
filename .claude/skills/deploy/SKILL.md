@@ -6,18 +6,36 @@ description: Publish this static site (johndlr.com) to production. Use when the 
 # Deploy johndlr.com to production
 
 This is a small static site — no build step, no server-side code, no
-dependencies beyond a Google Fonts `@import` in `css/styles.css`. The
-tracked file set is:
+dependencies beyond Google Fonts. The deployed file set, as of 2026-12-29
+(22 files), is:
 
 ```
-index.html
-css/styles.css
-js/main.js
-assets/favicon.svg
-robots.txt
-.well-known/security.txt
 .well-known/pgp-key.txt
+.well-known/security.txt
+assets/favicon.svg
+credit/css/hub.css
+credit/css/lead.css
+credit/css/market.css
+credit/index.html
+credit/js/market.js
+credit/lead-generation/index.html
+credit/market/index.html
+css/styles.css
+images/belair.webp
+images/gallery-1.webp
+images/gallery-2.webp
+images/gallery-3.webp
+images/gallery-4.webp
+images/hero.webp
+images/raiders.webp
+index.html
+js/main.js
+robots.txt
+sitemap.xml
 ```
+
+`README.md`, `.gitignore`, and `.claude/` are tracked but must not be
+deployed; the rsync excludes below keep them off the server.
 
 ## Production host
 
@@ -48,12 +66,17 @@ user first.
 rsync -avzn --exclude='.git' --exclude='.claude' --exclude='README.md' --exclude='.gitignore' ./ ns1:/tmp/johndlr_deploy/
 ```
 
-Read the output. As of 2026-08-24 the full tracked tree is exactly 14
-files: `README.md`, `index.html`, `robots.txt`, `sitemap.xml`,
-`.well-known/security.txt`, `.well-known/pgp-key.txt`,
-`assets/favicon.svg`, `css/styles.css`, `js/main.js`. Nothing else.
-There is no WordPress, no PHP, no per-page subdirectories — if a dry run
-ever shows more than that, stop and investigate before proceeding. Once
+Read the output. It should list only the files in the deployed file set at
+the top of this skill, plus their directories. Compare it with what git
+tracks:
+
+```bash
+git ls-files | grep -vE '^(\.claude/|\.gitignore$|README\.md$)'
+```
+
+A file that is tracked but missing from the list above means the list is
+out of date: update it. A file that isn't tracked at all (or any
+WordPress/PHP file) doesn't belong: stop and investigate. Once
 it looks right:
 
 ```bash
