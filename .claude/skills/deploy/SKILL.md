@@ -45,7 +45,7 @@ user first.
 ### 2. Dry-run, then real sync to a staging path (no root needed)
 
 ```bash
-rsync -avzn --exclude='.git' --exclude='.claude' ./ ns1:/tmp/johndlr_deploy/
+rsync -avzn --exclude='.git' --exclude='.claude' --exclude='README.md' --exclude='.gitignore' ./ ns1:/tmp/johndlr_deploy/
 ```
 
 Read the output. As of 2026-08-24 the full tracked tree is exactly 14
@@ -57,7 +57,7 @@ ever shows more than that, stop and investigate before proceeding. Once
 it looks right:
 
 ```bash
-rsync -avz --exclude='.git' --exclude='.claude' ./ ns1:/tmp/johndlr_deploy/
+rsync -avz --exclude='.git' --exclude='.claude' --exclude='README.md' --exclude='.gitignore' ./ ns1:/tmp/johndlr_deploy/
 ```
 
 ### 3. Move into place as root, fix ownership, clean up staging
